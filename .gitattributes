@@ -1,0 +1,9 @@
+# 统一以 LF 换行，避免 Windows 上 checkout 后变成 CRLF 导致 cargo fmt 失败
+* text=auto eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary

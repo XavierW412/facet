@@ -61,7 +61,7 @@ rustls = "0.23"
 tokio-socks = "0.5"
 
 # 系统信息
-sysinfo = "0.3"
+sysinfo = "0.36"
 directories = "5"
 
 # 本地 IPC

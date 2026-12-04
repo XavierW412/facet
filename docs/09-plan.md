@@ -26,7 +26,7 @@
 | T-01 | 建 Cargo workspace 和全部 crate 空壳、`app/` Tauri 2 + React + Vite（pnpm）、rustfmt/clippy 配置 | 02 §2 §3 | 三平台 `cargo build` 通过；`pnpm tauri dev` 打开空窗口 | — | done |
 
 完成说明：workspace 含 facet-core/gate/platform/doctor/ipc/open/cli 七个 crate 与 `app/src-tauri`；`app/ui` 为 React 19 + TS + Vite + Zustand + i18next 骨架；已配 rustfmt/clippy/MSRV 感知依赖解析（`.cargo/config.toml`）与 pnpm workspace（`pnpm tauri dev` 从仓库根运行）。本机（Linux）`cargo build`/`cargo clippy`/`cargo test` 全绿；应用进程可启动并拉起 vite，但沙箱内 Weston 合成器无法显示窗口，窗口可见性与 macOS/Windows 构建需在 T-02 的 CI 与真机上确认。
-| T-02 | GitHub Actions：三平台 build + test + lint；Windows 上额外 `tauri build` 产出 NSIS（currentUser） | 02 §3, 05 Windows | PR 上 CI 全绿，artifacts 里有 Windows 安装包 | T-01 | todo |
+| T-02 | GitHub Actions：三平台 build + test + lint；Windows 上额外 `tauri build` 产出 NSIS（currentUser） | 02 §3, 05 Windows | PR 上 CI 全绿，artifacts 里有 Windows 安装包 | T-01 | doing |
 | T-03 | 日志（tracing，按天滚动 7 天，打码工具函数 `redact_ip/redact_email/redact_path`） | 01 NFR-03 | 单测：打码函数；日志文件生成在 data_local_dir/logs | T-01 | todo |
 
 ### M1 核心模型（facet-core，纯逻辑）

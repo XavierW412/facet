@@ -1,0 +1,33 @@
+[package]
+name = "facet-app"
+description = "Facet 桌面应用（Tauri 2 后端）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "facet_app"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+tauri.workspace = true
+facet-core.workspace = true
+facet-gate.workspace = true
+facet-platform.workspace = true
+facet-doctor.workspace = true
+facet-ipc.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,4 @@
+# 依赖解析遵守 workspace 的 rust-version（MSRV 1.80，见 docs/02-architecture.md §2）。
+# Cargo 1.84+ 支持 MSRV 感知的版本回退。
+[resolver]
+incompatible-rust-versions = "fallback"

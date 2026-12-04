@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Facet",
+    "subtitle": "浏览器分身与按身份的网络策略"
+  },
+  "common": {
+    "loading": "加载中…",
+    "notImplemented": "该功能尚未实现"
+  }
+}

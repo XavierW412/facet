@@ -1,0 +1,87 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/facet-core",
+    "crates/facet-gate",
+    "crates/facet-platform",
+    "crates/facet-doctor",
+    "crates/facet-ipc",
+    "crates/facet-open",
+    "crates/facet-cli",
+    "app/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/facet-app/facet"
+authors = ["Facet Contributors"]
+
+[workspace.dependencies]
+# 内部 crate（依赖方向见 docs/02-architecture.md §3）
+facet-core = { path = "crates/facet-core" }
+facet-gate = { path = "crates/facet-gate" }
+facet-platform = { path = "crates/facet-platform" }
+facet-doctor = { path = "crates/facet-doctor" }
+facet-ipc = { path = "crates/facet-ipc" }
+
+# 错误处理
+thiserror = "2"
+anyhow = "1"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+toml_edit = "0.22"
+
+# URL / 公共后缀
+url = "2"
+psl = "2"
+
+# 前后端类型共享
+ts-rs = "10"
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+
+# 异步
+tokio = { version = "1", features = ["full"] }
+
+# HTTP 代理 / 出口检测
+hyper = { version = "1", features = ["client", "server"] }
+hyper-util = { version = "0.1", features = ["client", "server", "tokio"] }
+http = "1"
+http-body-util = "0.1"
+rustls = "0.23"
+tokio-socks = "0.5"
+
+# 系统信息
+sysinfo = "0.3"
+directories = "5"
+
+# 本地 IPC
+interprocess = "2"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# 桌面应用
+tauri = { version = "2" }
+tauri-build = { version = "2" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"

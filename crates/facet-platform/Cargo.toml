@@ -1,0 +1,19 @@
+[package]
+name = "facet-platform"
+description = "Facet 平台适配：默认浏览器注册、进程信息、钥匙串、快捷方式"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+facet-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sysinfo.workspace = true
+directories.workspace = true

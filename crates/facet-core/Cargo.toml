@@ -1,0 +1,23 @@
+[package]
+name = "facet-core"
+description = "Facet 核心纯逻辑：配置模型、规则引擎、URL 处理、参数构造、策略判定"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+toml_edit.workspace = true
+url.workspace = true
+psl.workspace = true
+ts-rs.workspace = true
+tracing.workspace = true

@@ -1,0 +1,99 @@
+# Facet 配置示例（与 docs/02-architecture.md §5 一致；T-04 的单测必须能加载此文件）
+schema = 1
+
+[settings]
+language = "zh-CN"
+autostart = true
+picker_position = "cursor"
+picker_click_outside = "cancel"
+strip_tracking = true
+unwrap_redirects = true
+check_interval_secs = 120
+auto_reopen = true
+log_full_urls = false
+
+[[upstreams]]
+id = "clash"
+kind = "socks5"
+host = "127.0.0.1"
+port = 7897
+
+[[upstreams]]
+id = "clash-jp"            # Clash 里给 Facet 开的专用 listener
+kind = "socks5"
+host = "127.0.0.1"
+port = 7899
+
+# 个人：主数据目录里的 Default 配置，网络跟随系统
+[[identities]]
+id = "personal"
+name = "个人"
+color = "#2e6f8e"
+glyph = "个"
+browser = "chrome"
+isolation = "shared"
+profile_dir = "Default"
+  [identities.network]
+  mode = "system"
+
+# 公司：同一主数据目录里的另一个配置
+[[identities]]
+id = "work"
+name = "公司"
+color = "#7a4fb0"
+glyph = "公"
+browser = "chrome"
+isolation = "shared"
+profile_dir = "Work"
+  [identities.network]
+  mode = "system"
+
+# Clean：独立数据目录，必须走代理，任何出口都行（原 Clean 行为）
+[[identities]]
+id = "clean"
+name = "Clean"
+color = "#1f7a4d"
+glyph = "净"
+browser = "chrome"
+isolation = "isolated"
+forbid_accounts = ["me@example.com"]
+  [identities.network]
+  mode = "proxy"
+  upstream = "clash"
+  on_fail = "block"
+    [identities.network.exit]
+    kind = "any"
+
+# 仅日本出口：出口国家不是 JP 就断网
+[[identities]]
+id = "jp"
+name = "日本"
+color = "#d92d20"
+glyph = "日"
+browser = "edge"
+isolation = "isolated"
+extra_args = ["--lang=ja"]
+  [identities.network]
+  mode = "proxy"
+  upstream = "clash-jp"
+  on_fail = "block"
+    [identities.network.exit]
+    kind = "match"
+    countries = ["JP"]
+
+[[rules]]
+id = "r-1"
+kind = "domain"
+pattern = "corp.example.com"
+identity = "work"
+origin = "manual"
+enabled = true
+
+[[rules]]
+id = "r-2"
+kind = "domain"
+pattern = "example.org"
+source_exe = "WXWork.exe"
+identity = "work"
+origin = "manual"
+enabled = true

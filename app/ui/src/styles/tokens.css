@@ -1,0 +1,43 @@
+/* 设计令牌：见 docs/07-ui.md §1。所有颜色只允许来自这里的变量。 */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7f9;
+  --surface-2: #eceff3;
+  --border: #dde3e8;
+  --ink: #121417;
+  --ink-2: #5b6570;
+  --ink-3: #8a949e;
+  --accent: #2e6f8e;
+  --danger: #d92d20;
+  --warn: #b26a00;
+  --ok: #1f7a4d;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --font: 'Inter', 'Segoe UI Variable', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans CJK SC',
+    system-ui, sans-serif;
+  --mono: 'Cascadia Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111518;
+    --surface: #181d21;
+    --surface-2: #20262b;
+    --border: #2b3238;
+    --ink: #e8edf1;
+    --ink-2: #a3adb6;
+    --ink-3: #6f7a84;
+    --accent: #6fb3d4;
+    --danger: #ff6b5e;
+    --warn: #f0b35a;
+    --ok: #5fd39a;
+    --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}

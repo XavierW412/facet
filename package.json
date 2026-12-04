@@ -1,0 +1,17 @@
+{
+  "name": "facet",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm tauri dev",
+    "build": "pnpm -C app/ui build",
+    "lint": "pnpm -C app/ui lint",
+    "typecheck": "pnpm -C app/ui typecheck",
+    "test": "pnpm -C app/ui test",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "~2.11.0"
+  }
+}

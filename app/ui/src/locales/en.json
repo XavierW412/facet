@@ -1,0 +1,10 @@
+{
+  "app": {
+    "title": "Facet",
+    "subtitle": "Browser identities with per-identity network policy"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notImplemented": "Not implemented yet"
+  }
+}

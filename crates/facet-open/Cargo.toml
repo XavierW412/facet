@@ -1,0 +1,22 @@
+[package]
+name = "facet-open"
+description = "Facet 启动器：采集 URL 与来源并交给常驻进程"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "facet-open"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+facet-ipc.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
